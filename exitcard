@@ -1,0 +1,261 @@
+/**
+ * Stamps.com — Exit-Intent Modal
+ * Optimizely Custom Code Snippet (Vanilla JS)
+ *
+ * Triggers when the user's cursor moves toward the browser's top chrome
+ * (tab bar / address bar), which is the classic desktop exit-intent signal.
+ * A 2-second delay guard prevents it from firing on fresh page loads.
+ * The modal is shown at most once per session (sessionStorage flag).
+ */
+
+(function () {
+  'use strict';
+
+  /* ─── CONFIG ─────────────────────────────────────────────── */
+  var SESSION_KEY   = 'stamps_exit_modal_shown';
+  var DELAY_MS      = 2000;   // don't fire within 2 s of page load
+  var Y_THRESHOLD   = 20;     // px from top of viewport that triggers intent
+  var CTA_URL       = 'https://registration.stamps.com/registration/';
+  /* ──────────────────────────────────────────────────────────── */
+
+  /* Already shown this session — bail out */
+  if (sessionStorage.getItem(SESSION_KEY)) return;
+
+  var readyAt = Date.now() + DELAY_MS;
+  var injected = false;
+
+  /* ── STYLES ───────────────────────────────────────────────── */
+  var CSS = [
+    '#stamps-exit-overlay{',
+      'position:fixed;inset:0;z-index:2147483647;',
+      'display:flex;align-items:center;justify-content:center;',
+      'background:rgba(4,50,124,.55);backdrop-filter:blur(3px);',
+      'opacity:0;transition:opacity .3s ease;pointer-events:none;',
+      'font-family:"Figtree Regular","Figtree SemiBold","Figtree Bold",',
+        '"Segoe UI",system-ui,sans-serif;',
+    '}',
+    '#stamps-exit-overlay.stamps-visible{opacity:1;pointer-events:auto;}',
+
+    '#stamps-exit-card{',
+      'position:relative;display:flex;overflow:hidden;',
+      'width:min(760px,95vw);border-radius:12px;',
+      'box-shadow:0 24px 64px rgba(4,50,124,.35);',
+      'transform:translateY(24px) scale(.97);',
+      'transition:transform .35s cubic-bezier(.22,1,.36,1);',
+    '}',
+    '#stamps-exit-overlay.stamps-visible #stamps-exit-card{',
+      'transform:translateY(0) scale(1);',
+    '}',
+
+    /* Left decorative panel */
+    '#stamps-exit-panel-left{',
+      'flex:0 0 220px;',
+      'background:linear-gradient(160deg,#11003a 0%,#04327c 100%);',
+      'display:flex;flex-direction:column;align-items:center;',
+      'justify-content:center;padding:32px 20px;gap:16px;',
+    '}',
+    '#stamps-exit-panel-left svg{opacity:.15;position:absolute;}',
+    '.stamps-pill{',
+      'background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);',
+      'border-radius:100px;padding:6px 14px;',
+      'color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;',
+      'text-transform:uppercase;white-space:nowrap;',
+    '}',
+    '.stamps-big-pct{',
+      'color:#fff;font-size:64px;font-weight:700;line-height:1;',
+      'letter-spacing:-3px;text-align:center;',
+    '}',
+    '.stamps-big-pct span{font-size:28px;letter-spacing:0;vertical-align:super;}',
+    '.stamps-off-label{',
+      'color:rgba(255,255,255,.75);font-size:13px;',
+      'letter-spacing:.04em;text-align:center;margin-top:-8px;',
+    '}',
+    '.stamps-logo-text{',
+      'color:rgba(255,255,255,.45);font-size:11px;',
+      'letter-spacing:.12em;text-transform:uppercase;margin-top:8px;',
+    '}',
+
+    /* Right content panel */
+    '#stamps-exit-panel-right{',
+      'flex:1;background:#fff;padding:36px 36px 32px;',
+    '}',
+    '#stamps-exit-panel-right h2{',
+      'margin:0 0 6px;color:#11003a;',
+      'font-size:22px;font-weight:700;line-height:1.25;',
+    '}',
+    '#stamps-exit-panel-right p{',
+      'margin:0 0 20px;color:#4a5568;font-size:14px;line-height:1.5;',
+    '}',
+
+    '.stamps-benefits{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:10px;}',
+    '.stamps-benefits li{',
+      'display:flex;align-items:center;gap:10px;',
+      'font-size:14px;color:#2d3748;',
+    '}',
+    '.stamps-benefit-icon{',
+      'flex-shrink:0;width:20px;height:20px;',
+      'background:#75ba75;border-radius:50%;',
+      'display:flex;align-items:center;justify-content:center;',
+    '}',
+
+    /* CTA button */
+    '#stamps-exit-cta{',
+      'display:block;width:100%;padding:14px;border-radius:8px;',
+      'background: #5c51fd;',
+      'color:#fff;font-size:16px;font-weight:700;',
+      'text-align:center;text-decoration:none;',
+      'border:none;cursor:pointer;',
+      'width: 90%;',
+    'margin: 0 auto;',
+    'margin-bottom: 1em;',
+      'transition:transform .15s ease,box-shadow .15s ease;',
+    
+    '}',
+    '#stamps-exit-cta:hover{background:}',
+    '#stamps-exit-cta:active{transform:translateY(0);}',
+
+    '.stamps-fine{',
+      'margin-top:10px;font-size:11px;color:#a0aec0;text-align:center;',
+    '}',
+
+    /* Close button */
+    '#stamps-exit-close{',
+      'position:absolute;top:12px;right:12px;',
+      'width:32px;height:32px;border-radius:50%;border:none;',
+      'background:rgba(0,0,0,.06);cursor:pointer;',
+      'display:flex;align-items:center;justify-content:center;',
+      'transition:background .15s ease;z-index:1;',
+    '}',
+    '#stamps-exit-close:hover{background:rgba(0,0,0,.14);}',
+
+    /* Responsive */
+    '@media(max-width:560px){',
+      '#stamps-exit-panel-left{display:none;}',
+      '#stamps-exit-panel-right{padding:28px 24px 24px;}',
+    '}',
+  ].join('');
+
+  /* ── HTML ─────────────────────────────────────────────────── */
+  var HTML = [
+    '<div id="stamps-exit-overlay" role="dialog" aria-modal="true" aria-labelledby="stamps-exit-title">',
+      '<div id="stamps-exit-card">',
+
+        /* Close */
+        '<button id="stamps-exit-close" aria-label="Close">',
+          '<svg width="14" height="14" viewBox="0 0 14 14" fill="none">',
+            '<path d="M1 1l12 12M13 1L1 13" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>',
+          '</svg>',
+        '</button>',
+
+        /* Left panel */
+        '<div id="stamps-exit-panel-left">',
+          '<div class="stamps-pill">Limited Offer</div>',
+          '<div class="stamps-big-pct"><span>up to </span>90<span>%</span></div>',
+          '<div class="stamps-off-label">off postage rates</div>',
+          '<div class="stamps-logo-text">Stamps.com</div>',
+        '</div>',
+
+        /* Right panel */
+        '<div id="stamps-exit-panel-right">',
+          '<h2 id="stamps-exit-title">Wait — before you go!</h2>',
+          '<p>Start your 30-day risk-free trial and save big on every label you print.</p>',
+          '<ul class="stamps-benefits">',
+            '<li>',
+              '<span class="stamps-benefit-icon">',
+                '<svg width="10" height="8" viewBox="0 0 10 8" fill="none">',
+                  '<path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+                '</svg>',
+              '</span>',
+              '$5 free postage to start',
+            '</li>',
+            '<li>',
+              '<span class="stamps-benefit-icon">',
+                '<svg width="10" height="8" viewBox="0 0 10 8" fill="none">',
+                  '<path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+                '</svg>',
+              '</span>',
+              'Free digital scale included',
+            '</li>',
+            '<li>',
+              '<span class="stamps-benefit-icon">',
+                '<svg width="10" height="8" viewBox="0 0 10 8" fill="none">',
+                  '<path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+                '</svg>',
+              '</span>',
+              'Cancel anytime — no contracts',
+            '</li>',
+          '</ul>',
+          '<a id="stamps-exit-cta" href="' + CTA_URL + '">Get My Offer</a>',
+          '<p class="stamps-fine">No credit card required to start your trial.</p>',
+        '</div>',
+
+      '</div>',
+    '</div>',
+  ].join('');
+
+  /* ── INJECT ───────────────────────────────────────────────── */
+  function inject () {
+    if (injected) return;
+    injected = true;
+
+    /* Styles */
+    var style = document.createElement('style');
+    style.id  = 'stamps-exit-style';
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    /* Markup */
+    var wrapper = document.createElement('div');
+    wrapper.innerHTML = HTML;
+    document.body.appendChild(wrapper.firstChild);
+
+    /* Wire up close actions */
+    var overlay = document.getElementById('stamps-exit-overlay');
+    var closeBtn = document.getElementById('stamps-exit-close');
+
+    function dismiss () {
+      overlay.classList.remove('stamps-visible');
+      overlay.addEventListener('transitionend', function onEnd () {
+        overlay.removeEventListener('transitionend', onEnd);
+        overlay.remove();
+        style.remove();
+      });
+      /* Unbind exit-intent listener so it never fires again */
+      document.removeEventListener('mouseleave', onMouseLeave);
+    }
+
+    closeBtn.addEventListener('click', dismiss);
+
+    /* Close on overlay backdrop click */
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) dismiss();
+    });
+
+    /* Close on Escape key */
+    document.addEventListener('keydown', function onKey (e) {
+      if (e.key === 'Escape') { dismiss(); document.removeEventListener('keydown', onKey); }
+    });
+
+    /* Trigger entrance animation on next frame */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        overlay.classList.add('stamps-visible');
+      });
+    });
+
+    /* Mark session so modal won't show again */
+    sessionStorage.setItem(SESSION_KEY, '1');
+  }
+
+  /* ── EXIT INTENT DETECTION ────────────────────────────────── */
+  function onMouseLeave (e) {
+    /* Only fire if the cursor exits through the TOP of the viewport */
+    if (e.clientY > Y_THRESHOLD) return;
+    /* Respect the initial delay guard */
+    if (Date.now() < readyAt) return;
+    inject();
+  }
+
+  document.addEventListener('mouseleave', onMouseLeave);
+
+})();

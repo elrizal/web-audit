@@ -1,0 +1,76 @@
+<style>
+  .promo-section {
+    display: flex;
+    gap: 1em;
+  }
+
+  .promo-logo {
+    padding: 0 1em;
+  }
+
+  .promo-content {
+    font-size: 15px;
+    text-align: left;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .promo-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    padding-bottom: 0.3em;
+  }
+
+  .promo-description {
+    font-size: 1.2em;
+    margin: 0;
+  }
+
+  .promo-cta {
+    padding-top: 1em;
+  }
+
+  @media (max-width: 768px) {
+    .promo-section {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .promo-content {
+      width: 100%;
+      text-align: center;
+    }
+
+    .promo-logo {
+      padding: 0;
+    }
+  }
+</style>
+
+<section class="promo-section">
+  <div class="promo-logo">
+    <img
+      src="https://www.stamps.com/wp-content/uploads/2026/03/usps-discount-.87-1-e1773953113845.webp"
+      class="percentlogo"
+      alt="USPS discount"
+    />
+  </div>
+  <div class="promo-content">
+    <p class="promo-title">Sending packages too? You might be overpaying.</p>
+    <p class="promo-description">
+      Stamps.com members save up to 87% on USPS rates and print labels from home.
+      Try it risk-free for 30 days.
+    </p>
+    <div class="promo-cta">
+      <a
+        href="https://registration.stamps.com/registration/"
+        class="link-btn no-underline"
+      >
+        Start Sending
+      </a>
+    </div>
+  </div>
+</section>

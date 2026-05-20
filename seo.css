@@ -1,0 +1,48 @@
+/* Immediately hide original image to prevent flicker */
+.wp-image-289776 {
+    display: none !important;
+}
+
+/* Base responsive styles for the new video */
+.custom-video-replacement {
+  /*  max-width: 100%; height: auto;   object-fit: cover;*/
+    display: block;
+    margin: 0 auto;
+ 
+}
+
+/* Media queries to ensure it stacks responsively on smaller screens */
+@media screen and (min-width: 980px) {
+    .custom-video-replacement {
+        width: 100%;
+        border-radius: 6px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .custom-video-replacement {
+        width: 100%;
+        border-radius: 4px; /* Slight adjustment for mobile */
+    }
+}
+
+/* Added via Opal */
+.form-content .size-large img { display: none !important; }
+
+/* Added via Opal */
+.form-content .size-large img { display: none !important; }
+.form-content .size-large video.custom-video-replacement {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 926;
+}
+
+
+.link-btn::after {
+    margin-left: 0.5rem;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+    content: url(data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 16 16%27 fill=%27none%27%3E%3Cg id=%27Right Icon%27%3E%3Cpath id=%27Icon%27 d=%27M3.33203 8.8335L11.4166 8.8335L7.61922 12.6309L8.33202 13.3335L13.332 8.33351L8.33202 3.33353L7.61922 4.03608L11.4166 7.83353L3.33203 7.83353L3.33203 8.8335Z%27 fill=%27%23003311%27/%3E%3C/g%3E%3C/svg%3E);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
