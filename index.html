@@ -1,0 +1,322 @@
+
+<style>
+:root { --gap: 16px; }
+* { box-sizing: border-box; margin: 0; padding: 1em; }
+body { font-size: 15px; color: var(--color-text-primary); font-family:Arial, Helvetica, sans-serif}
+h2 { font-size: 18px; font-weight: 500; margin-bottom: 1rem; }
+h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.section { margin: 2rem 0; }
+.brand-header { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-bottom: 1.5rem; }
+.brand-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.brand-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--border-radius-md); margin-bottom: 8px; }
+.badge-jear { background: #E1F5EE; color: #085041; }
+.badge-uni { background: #E6F1FB; color: #0C447C; }
+.badge-gtz { background: #FAEEDA; color: #633806; }
+.score-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.score-label { font-size: 12px; color: var(--color-text-secondary); width: 100px; flex-shrink: 0; }
+.score-bar-wrap { flex: 1; background: var(--color-background-secondary); border-radius: 99px; height: 6px; }
+.score-bar { height: 6px; border-radius: 99px; }
+.score-num { font-size: 12px; font-weight: 500; width: 28px; text-align: right; }
+.bar-jear { background: #1D9E75; }
+.bar-uni { background: #378ADD; }
+.bar-gtz { background: #BA7517; }
+.tabs { display: flex; gap: 4px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; }
+.tab { font-size: 13px; padding: 6px 14px; border: none; background: none; cursor: pointer; color: var(--color-text-secondary); border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+.tab.active { color: var(--color-text-primary); border-bottom-color: var(--color-text-primary); font-weight: 500; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.issue-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.issue-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.issue-card.critical { border-left: 3px solid #E24B4A; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.issue-card.high { border-left: 3px solid #BA7517; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.issue-card.medium { border-left: 3px solid #378ADD; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.issue-card.opportunity { border-left: 3px solid #1D9E75; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.pill { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+.pill-critical { background: #FCEBEB; color: #A32D2D; }
+.pill-high { background: #FAEEDA; color: #854F0B; }
+.pill-medium { background: #E6F1FB; color: #185FA5; }
+.pill-opp { background: #EAF3DE; color: #3B6D11; }
+.pill-exp { background: #EEEDFE; color: #3C3489; }
+.brand-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+.bt-j { background: #E1F5EE; color: #085041; }
+.bt-u { background: #E6F1FB; color: #0C447C; }
+.bt-g { background: #FAEEDA; color: #633806; }
+.bt-all { background: #F1EFE8; color: #444441; }
+p.body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin: 4px 0 0; }
+.rec-row { display: flex; gap: 8px; margin: 6px 0; align-items: flex-start; }
+.rec-row i { margin-top: 2px; flex-shrink: 0; color: var(--color-text-secondary); font-size: 14px; }
+.rec-row span { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+.exp-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin: 8px 0; }
+.exp-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.exp-card p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+.vs-row { display: flex; gap: 8px; align-items: center; font-size: 12px; margin: 4px 0; }
+.vs-a { flex: 1; background: #E6F1FB; color: #0C447C; padding: 4px 8px; border-radius: 4px; }
+.vs-b { flex: 1; background: #E1F5EE; color: #085041; padding: 4px 8px; border-radius: 4px; }
+.vs-div { color: var(--color-text-secondary); font-size: 11px; }
+.sub-list { list-style: none; padding: 0; }
+.sub-list li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start; }
+.sub-list li:last-child { border-bottom: none; }
+.sub-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+.si-green { background: #EAF3DE; color: #3B6D11; }
+.si-blue { background: #E6F1FB; color: #185FA5; }
+.si-purple { background: #EEEDFE; color: #534AB7; }
+.si-amber { background: #FAEEDA; color: #854F0B; }
+.sub-list li div p:first-child { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.sub-list li div p:last-child { font-size: 12px; color: var(--color-text-secondary); }
+.merge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.merge-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+.merge-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+.from-to { font-size: 12px; margin: 4px 0; }
+.from-to .old { color: var(--color-text-secondary); text-decoration: line-through; }
+.from-to .new { color: #1D9E75; font-weight: 500; }
+</style>
+
+<h2 style="margin-top:1.5rem">UX & CRO audit — JEAR, Unishippers, GlobalTranz</h2>
+<p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:1.5rem">In context of Auctane merger • WWEX Group family of brands</p>
+
+<div class="brand-header">
+  <div class="brand-card">
+    <span class="brand-badge badge-jear">JEAR Logistics</span>
+    <h3>Temperature-controlled 3PL</h3>
+    <p class="body" style="margin-bottom:10px">Founded 2007, Charleston SC. Reefer / cold chain specialist.</p>
+    <div class="score-row"><span class="score-label">Clarity</span><div class="score-bar-wrap"><div class="score-bar bar-jear" style="width:75%"></div></div><span class="score-num">7.5</span></div>
+    <div class="score-row"><span class="score-label">CTA strength</span><div class="score-bar-wrap"><div class="score-bar bar-jear" style="width:55%"></div></div><span class="score-num">5.5</span></div>
+    <div class="score-row"><span class="score-label">Lead capture</span><div class="score-bar-wrap"><div class="score-bar bar-jear" style="width:45%"></div></div><span class="score-num">4.5</span></div>
+    <div class="score-row"><span class="score-label">Auctane readiness</span><div class="score-bar-wrap"><div class="score-bar bar-jear" style="width:30%"></div></div><span class="score-num">3.0</span></div>
+  </div>
+  <div class="brand-card">
+    <span class="brand-badge badge-uni">Unishippers</span>
+    <h3>UPS reseller / SMB 3PL</h3>
+    <p class="body" style="margin-bottom:10px">Franchise model. Full-service parcel + freight for SMBs.</p>
+    <div class="score-row"><span class="score-label">Clarity</span><div class="score-bar-wrap"><div class="score-bar bar-uni" style="width:80%"></div></div><span class="score-num">8.0</span></div>
+    <div class="score-row"><span class="score-label">CTA strength</span><div class="score-bar-wrap"><div class="score-bar bar-uni" style="width:70%"></div></div><span class="score-num">7.0</span></div>
+    <div class="score-row"><span class="score-label">Lead capture</span><div class="score-bar-wrap"><div class="score-bar bar-uni" style="width:65%"></div></div><span class="score-num">6.5</span></div>
+    <div class="score-row"><span class="score-label">Auctane readiness</span><div class="score-bar-wrap"><div class="score-bar bar-uni" style="width:40%"></div></div><span class="score-num">4.0</span></div>
+  </div>
+  <div class="brand-card">
+    <span class="brand-badge badge-gtz">GlobalTranz</span>
+    <h3>Enterprise supply chain 3PL</h3>
+    <p class="body" style="margin-bottom:10px">Broadest solution set. Mid-market to enterprise shippers.</p>
+    <div class="score-row"><span class="score-label">Clarity</span><div class="score-bar-wrap"><div class="score-bar bar-gtz" style="width:65%"></div></div><span class="score-num">6.5</span></div>
+    <div class="score-row"><span class="score-label">CTA strength</span><div class="score-bar-wrap"><div class="score-bar bar-gtz" style="width:60%"></div></div><span class="score-num">6.0</span></div>
+    <div class="score-row"><span class="score-label">Lead capture</span><div class="score-bar-wrap"><div class="score-bar bar-gtz" style="width:55%"></div></div><span class="score-num">5.5</span></div>
+    <div class="score-row"><span class="score-label">Auctane readiness</span><div class="score-bar-wrap"><div class="score-bar bar-gtz" style="width:35%"></div></div><span class="score-num">3.5</span></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('issues')">Issues & fixes</button>
+  <button class="tab" onclick="showTab('messaging')">Messaging & merger</button>
+  <button class="tab" onclick="showTab('subscriptions')">Subscription growth</button>
+  <button class="tab" onclick="showTab('experiments')">Experiments</button>
+</div>
+
+<div id="issues" class="tab-content active">
+  <div class="issue-grid">
+    <div class="issue-card critical">
+      <span class="pill pill-critical">Critical</span>
+      <span class="brand-tag bt-all">All brands</span>
+      <h3>No persistent lead capture or email gate</h3>
+      <p class="body">All three sites rely on "Get a Quote" as the only capture mechanism — a high-friction ask for cold visitors. There's no email/newsletter gate, no resource download wall, no free audit offer. Visitors who aren't ready to quote simply leave.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Add low-friction entry CTA (e.g. "Get the 2026 Shipping Report" as a gated download) above the fold on all homepages.</span></div>
+    </div>
+    <div class="issue-card critical">
+      <span class="pill pill-critical">Critical</span>
+      <span class="brand-tag bt-j">JEAR</span><span class="brand-tag bt-g">GTZ</span>
+      <h3>WWEX Group mention buried in footer only</h3>
+      <p class="body">Both JEAR and GlobalTranz mention "WWEX Group family of brands" only in footer text. With the Auctane merger announced, this is a major trust and scale signal that's invisible to most visitors.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Introduce a "Part of the Auctane / WWEX Group" trust bar in the nav or hero — not just the footer.</span></div>
+    </div>
+    <div class="issue-card high">
+      <span class="pill pill-high">High</span>
+      <span class="brand-tag bt-u">Unishippers</span>
+      <h3>Homepage form asks for company info before building value</h3>
+      <p class="body">The Unishippers homepage has an inline "Company Name / Company Email" form directly under the hero — before any value proposition has been established. This creates premature commitment pressure.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Move inline form below social proof section, or replace with a shipping savings calculator that delivers value before asking for contact info.</span></div>
+    </div>
+    <div class="issue-card high">
+      <span class="pill pill-high">High</span>
+      <span class="brand-tag bt-g">GlobalTranz</span>
+      <h3>Four competing CTAs on homepage with no hierarchy</h3>
+      <p class="body">"Request a Quote", "Connect with an Expert", "Request a Demo", "Become a Carrier Partner" appear at near-equal visual weight. Visitors paralyzed by choice abandon rather than act.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Establish one primary CTA (Request a Quote) and demote secondary actions. Use audience routing ("I'm a Shipper / Carrier / Agent") to segment paths.</span></div>
+    </div>
+    <div class="issue-card high">
+      <span class="pill pill-high">High</span>
+      <span class="brand-tag bt-j">JEAR</span>
+      <h3>Hero is brand-first, not problem-first</h3>
+      <p class="body">"People-Powered Logistics" is a brand positioning statement, not a benefit. Cold visitors with a reefer shipping problem can't instantly self-identify. The sub-headline mentions "temperature-controlled" but it's 10 words in.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Lead with the problem solved: "Ship temperature-sensitive freight with confidence — JEAR moves perishables on time, every time."</span></div>
+    </div>
+    <div class="issue-card medium">
+      <span class="pill pill-medium">Medium</span>
+      <span class="brand-tag bt-all">All brands</span>
+      <h3>No cross-brand up-sell or ecosystem signposting</h3>
+      <p class="body">None of the three sites acknowledge the other WWEX/Auctane brands. A JEAR customer who also needs parcel shipping has no path to Unishippers. A GlobalTranz enterprise customer has no path to more specialized services.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Add a "Also from the WWEX Group" module to footers/about pages linking to sibling brands by use case.</span></div>
+    </div>
+    <div class="issue-card medium">
+      <span class="pill pill-medium">Medium</span>
+      <span class="brand-tag bt-g">GlobalTranz</span>
+      <h3>Carrier and Agent acquisition competes with shipper conversion</h3>
+      <p class="body">GTZ mixes four audience paths (shippers, carriers, agents, job seekers) in the hero section with equal prominence. This creates a split attention problem and dilutes shipper conversion focus.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Route non-shipper traffic to dedicated landing pages. The homepage primary audience should be shippers seeking a quote.</span></div>
+    </div>
+    <div class="issue-card opportunity">
+      <span class="pill pill-opp">Opportunity</span>
+      <span class="brand-tag bt-u">Unishippers</span>
+      <h3>"Take the Quiz" CTA is underutilized</h3>
+      <p class="body">The "Do you need a 3PL provider?" quiz is a great engagement mechanism but is placed mid-page in a low-contrast secondary block. This could be a top-of-funnel lead engine if promoted prominently.</p>
+      <div class="rec-row"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Promote the quiz as a primary hero CTA variant. Gate quiz results behind email capture to create a lead pipeline.</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="messaging" class="tab-content">
+  <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:1.5rem">The Thoma Bravo acquisition of WWEX Group and merger with Auctane creates a major messaging opportunity — scale, technology, and global reach — that none of the three brands are currently using.</p>
+  <div class="merge-grid">
+    <div class="merge-card">
+      <h4>JEAR Logistics</h4>
+      <p style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px">Shift from boutique to backed-by-scale</p>
+      <div class="from-to"><span class="old">"People-Powered Logistics"</span></div>
+      <div class="from-to"><span class="new">→ "Specialized expertise, national reach"</span></div>
+      <div class="from-to" style="margin-top:8px"><span class="old">Footer-only WWEX mention</span></div>
+      <div class="from-to"><span class="new">→ "Part of the Auctane family — 130,000+ customers" trust bar</span></div>
+      <div class="from-to" style="margin-top:8px"><span class="old">Standalone "Get a Quote" CTA</span></div>
+      <div class="from-to"><span class="new">→ Add "Need more than reefer? Explore WWEX solutions" module</span></div>
+    </div>
+    <div class="merge-card">
+      <h4>Unishippers</h4>
+      <p style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px">Lean harder into Auctane's e-commerce DNA</p>
+      <div class="from-to"><span class="old">"Big Company Shipping Power. Small Business Care."</span></div>
+      <div class="from-to"><span class="new">→ "The SMB shipping platform — connected to the world's largest logistics network"</span></div>
+      <div class="from-to" style="margin-top:8px"><span class="old">UPS reseller identity only</span></div>
+      <div class="from-to"><span class="new">→ Surface Auctane e-commerce tech (stamps.com, ShipStation) integrations</span></div>
+      <div class="from-to" style="margin-top:8px"><span class="old">"Become a Franchisee" nav item buried</span></div>
+      <div class="from-to"><span class="new">→ Promote franchise growth as "expanding Auctane's SMB reach"</span></div>
+    </div>
+    <div class="merge-card">
+      <h4>GlobalTranz</h4>
+      <p style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px">Lead with the combined platform story</p>
+      <div class="from-to"><span class="old">"The future of freight shipping is here"</span></div>
+      <div class="from-to"><span class="new">→ "End-to-end logistics + e-commerce fulfillment, under one roof"</span></div>
+      <div class="from-to" style="margin-top:8px"><span class="old">Awards/accolades listed but no merger announcement</span></div>
+      <div class="from-to"><span class="new">→ Dedicated "What the Auctane merger means for you" landing page</span></div>
+      <div class="from-to" style="margin-top:8px"><span class="old">Agent program standalone</span></div>
+      <div class="from-to"><span class="new">→ Frame agent opportunity as "joining a global logistics leader"</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; background:var(--color-background-secondary); border-radius:var(--border-radius-lg); padding:1rem 1.25rem;">
+    <h3 style="margin-bottom:10px">Shared merger messaging playbook — all three brands</h3>
+    <div class="rec-row"><i class="ti ti-check" aria-hidden="true"></i><span><strong style="font-weight:500">Announce the news prominently.</strong> GTZ's blog post about the Thoma Bravo / Auctane merger is buried in the news section. All three brands should surface a banner or hero callout during the transition period.</span></div>
+    <div class="rec-row"><i class="ti ti-check" aria-hidden="true"></i><span><strong style="font-weight:500">Reframe scale numbers.</strong> "130,000+ customers" currently appears per-brand in silos. The combined Auctane network represents a much larger number that should be displayed across all properties.</span></div>
+    <div class="rec-row"><i class="ti ti-check" aria-hidden="true"></i><span><strong style="font-weight:500">Technology is the differentiator.</strong> Auctane's strength is tech (ShipStation, Stamps.com, etc.). All three logistics brands should begin connecting their TMS tools to the broader Auctane platform story — "powered by Auctane technology."</span></div>
+    <div class="rec-row"><i class="ti ti-check" aria-hidden="true"></i><span><strong style="font-weight:500">Customer retention messaging.</strong> Mergers create customer anxiety. Each site needs a proactive "What this means for you" message that reassures existing customers: same team, same service, more capabilities.</span></div>
+  </div>
+</div>
+
+<div id="subscriptions" class="tab-content">
+  <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:1.5rem">None of the three brands has a visible subscription or recurring engagement model beyond "Get a Quote." Below are specific mechanisms to build recurring relationships and pipeline.</p>
+  <ul class="sub-list">
+    <li>
+      <div class="sub-icon si-green"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+      <div>
+        <p>State of Shipping report as a recurring subscription magnet</p>
+        <p>All three brands reference the "2026 State of Shipping and Logistics Report" — but it's an ungated navigation link on GTZ and Unishippers. Gate it behind email capture. Send the 2027 edition automatically to everyone who downloaded the 2026 version. This is a built-in annual re-engagement loop already present in all three properties.</p>
+      </div>
+    </li>
+    <li>
+      <div class="sub-icon si-blue"><i class="ti ti-bell" aria-hidden="true"></i></div>
+      <div>
+        <p>Freight rate alert subscription (JEAR + GTZ)</p>
+        <p>Reefer and LTL rates fluctuate with seasons and fuel. Both JEAR and GlobalTranz have the data to offer a "Rate Alert" email subscription — "Get notified when reefer rates drop in your lane." This creates an opt-in list of highly qualified shippers with active freight needs.</p>
+      </div>
+    </li>
+    <li>
+      <div class="sub-icon si-purple"><i class="ti ti-refresh" aria-hidden="true"></i></div>
+      <div>
+        <p>Managed shipping program / retainer model (Unishippers + GTZ)</p>
+        <p>Unishippers' franchise model and GlobalTranz's Managed Transportation offering are both subscription-adjacent but not framed that way. Reposition Managed Transportation as a "monthly program" with a clear pricing tier ladder (Starter / Growth / Enterprise). Add a "monthly savings calculator" that shows SMBs how a managed plan pays for itself — then gates the full analysis behind a demo booking.</p>
+      </div>
+    </li>
+    <li>
+      <div class="sub-icon si-amber"><i class="ti ti-school" aria-hidden="true"></i></div>
+      <div>
+        <p>Shipping compliance and logistics newsletter (all brands)</p>
+        <p>JEAR's FAQ section, GTZ's resource hub, and Unishippers' guide library are all strong content assets with no subscription mechanism. A weekly or monthly digest ("The Freight Brief") could capture mid-funnel researchers who aren't ready to quote but want logistics education. Use Auctane's combined audience reach to cross-promote across brands.</p>
+      </div>
+    </li>
+    <li>
+      <div class="sub-icon si-green"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+      <div>
+        <p>E-commerce shipper onboarding flow (Unishippers, via Auctane)</p>
+        <p>Post-merger, Unishippers sits next to ShipStation and Stamps.com in the Auctane portfolio. Create a "Start shipping in 5 minutes" e-commerce onboarding flow that connects Unishippers' UPS rates to ShipStation's order management. This is a direct subscription conversion path for Shopify/WooCommerce merchants — a segment Auctane already owns and Unishippers currently doesn't reach.</p>
+      </div>
+    </li>
+    <li>
+      <div class="sub-icon si-blue"><i class="ti ti-users" aria-hidden="true"></i></div>
+      <div>
+        <p>Carrier network membership program (JEAR + GTZ)</p>
+        <p>Both JEAR and GlobalTranz recruit carriers. Neither offers a structured "membership" with perks. Reframe carrier sign-up as a "Preferred Carrier Program" with tiered benefits (priority loads, rate guarantees, tech access). A recurring application/renewal cycle creates a database of active capacity — and a retention mechanism separate from load volume.</p>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div id="experiments" class="tab-content">
+  <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:1.5rem">Prioritized A/B tests ranked by estimated impact and implementation effort. Start with highest-signal, lowest-effort wins.</p>
+  <div class="issue-grid">
+    <div class="exp-card">
+      <span class="pill pill-exp">Test 1 — High impact</span>
+      <span class="brand-tag bt-u">Unishippers</span>
+      <h4>Hero CTA: "Get a Quote" vs. "See your savings in 60 seconds"</h4>
+      <div class="vs-row"><span class="vs-a">Control: "Get a Quote" button</span><span class="vs-div">vs</span><span class="vs-b">Variant: "Calculate my savings →" leading to shipping volume widget</span></div>
+      <p>Hypothesis: value-first micro-commitment increases conversion to lead form. Expected lift: +15–25% on lead form starts. The quiz infrastructure may already support this.</p>
+    </div>
+    <div class="exp-card">
+      <span class="pill pill-exp">Test 2 — High impact</span>
+      <span class="brand-tag bt-j">JEAR</span>
+      <h4>Hero headline: brand positioning vs. problem-outcome</h4>
+      <div class="vs-row"><span class="vs-a">Control: "People-Powered Logistics"</span><span class="vs-div">vs</span><span class="vs-b">Variant: "Cold chain shipping that never misses a temperature window"</span></div>
+      <p>Hypothesis: problem/outcome headline increases quote form starts from cold organic traffic. Especially strong for high-intent search arrivals (reefer 3PL, cold chain logistics).</p>
+    </div>
+    <div class="exp-card">
+      <span class="pill pill-exp">Test 3 — Medium impact</span>
+      <span class="brand-tag bt-g">GlobalTranz</span>
+      <h4>Audience segmentation on hero vs. universal message</h4>
+      <div class="vs-row"><span class="vs-a">Control: single hero for all audiences</span><span class="vs-div">vs</span><span class="vs-b">Variant: "I am a..." audience selector routing to tailored hero copy</span></div>
+      <p>Hypothesis: personalized hero copy reduces bounce for carrier/agent traffic, which currently sees irrelevant shipper messaging. Also sets up a segmentation data capture mechanism.</p>
+    </div>
+    <div class="exp-card">
+      <span class="pill pill-exp">Test 4 — Medium impact</span>
+      <span class="brand-tag bt-all">All brands</span>
+      <h4>Gated vs. ungated 2026 State of Shipping Report</h4>
+      <div class="vs-row"><span class="vs-a">Control: free nav link (GTZ/Unishippers)</span><span class="vs-div">vs</span><span class="vs-b">Variant: email gate with instant PDF delivery</span></div>
+      <p>Hypothesis: gating a high-perceived-value asset converts content browsers into a qualified email list. Risk: reduced content engagement — monitor bounce-to-gate rate.</p>
+    </div>
+    <div class="exp-card">
+      <span class="pill pill-exp">Test 5 — Lower effort</span>
+      <span class="brand-tag bt-j">JEAR</span><span class="brand-tag bt-g">GTZ</span>
+      <h4>Auctane merger trust bar: present vs. absent</h4>
+      <div class="vs-row"><span class="vs-a">Control: no merger mention above fold</span><span class="vs-div">vs</span><span class="vs-b">Variant: slim banner "Now part of the Auctane family — expanded capabilities, same trusted team"</span></div>
+      <p>Hypothesis: merger announcement increases perceived stability and scale, lifting quote form conversion from enterprise prospects who may be uncertain about the transition.</p>
+    </div>
+    <div class="exp-card">
+      <span class="pill pill-exp">Test 6 — Lower effort</span>
+      <span class="brand-tag bt-u">Unishippers</span>
+      <h4>Homepage inline form position: above fold vs. below social proof</h4>
+      <div class="vs-row"><span class="vs-a">Control: form immediately after hero tagline</span><span class="vs-div">vs</span><span class="vs-b">Variant: form moved below UPS stats + customer testimonials</span></div>
+      <p>Hypothesis: warm leads who first encounter social proof and credibility signals before the form submit at a higher rate than cold leads asked to commit immediately on arrival.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
